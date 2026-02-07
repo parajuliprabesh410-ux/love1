@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 🌹</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><filter id='bokeh'><feGaussianBlur in='SourceGraphic' stdDeviation='3'/></filter></defs><circle cx='30' cy='30' r='20' fill='%23FF69B4' opacity='0.6' filter='url(%23bokeh)'/><circle cx='70' cy='40' r='25' fill='%23FFB6C1' opacity='0.5' filter='url(%23bokeh)'/><circle cx='50' cy='70' r='22' fill='%23FFC0CB' opacity='0.6' filter='url(%23bokeh)'/><text x='50' y='55' font-size='40' text-anchor='middle' dominant-baseline='middle'>🌹</text></svg>">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+            background: #FFF8F0;
+            cursor: none; /* Hide default cursor on desktop */
+        }
+
+        /* Custom Rose Bokeh Cursor */
+        #custom-cursor {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease;
+        }
+
+        #custom-cursor::before {
+            content: '🌹';
+            position: absolute;
+            font-size: 40px;
+            filter: blur(2px);
+            opacity: 0.8;
+            animation: cursorGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes cursorGlow {
+            0%, 100% { 
+                filter: blur(2px) drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+                transform: scale(1);
+            }
+            50% { 
+                filter: blur(3px) drop-shadow(0 0 20px rgba(255, 105, 180, 1));
+                transform: scale(1.1);
+            }
+        }
+
+        /* Mobile: Show default cursor */
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+            #custom-cursor {
+                display: none;
+            }
+        }
+
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Rose Petal Animation */
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(45deg, #C41E3A, #FF69B4, #C41E3A);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Floating Animation */
+        .float {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Pulse Animation */
+        .pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Fade In Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Slide In Animations */
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-left.visible,
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Heart Beat Animation */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(0.9); }
+            20%, 40% { transform: scale(1.1); }
+        }
+
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        /* Rose Bloom Animation */
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .bloom {
+            animation: bloom 2s ease-out forwards;
+        }
+
+        /* Typing Effect */
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #C41E3A;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Parallax Sections */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Card Hover Effects */
+        .memory-card {
+            transition: all 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(196, 30, 58, 0.3);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #C41E3A;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Scroll Bokeh Effect */
+        #scroll-bokeh {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        #scroll-bokeh.active {
+            opacity: 0.4;
+        }
+
+        /* Heart Rain */
+        .heart-rain {
+            position: fixed;
+            font-size: 20px;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: heartFall linear forwards;
+            z-index: 4;
+        }
+
+        @keyframes heartFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Flower Particles */
+        .flower-particle {
+            position: fixed;
+            font-size: 25px;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: floatDown linear forwards;
+            z-index: 3;
+        }
+
+        @keyframes floatDown {
+            to {
+                transform: translateY(100vh) translateX(50px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Background Bokeh Layer */
+        #bg-bokeh-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.3;
+        }
+
+        .bg-bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.8), transparent);
+            filter: blur(20px);
+            animation: bokehFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes bokehFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-50px) scale(1.2); }
+        }
+
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FFF8F0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FFB6C1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C41E3A;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #C41E3A, #FF69B4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        /* No Button - Will move on hover/click */
+        .btn-no {
+            background: linear-gradient(135deg, #9CA3AF, #6B7280);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(135deg, #6B7280, #4B5563);
+        }
+
+        /* Rejection Message */
+        #rejection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            text-align: center;
+            animation: messagePopIn 0.3s ease;
+        }
+
+        @keyframes messagePopIn {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* City Celebration Overlay */
+        #city-celebration {
+            position: fixed;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="%23FFD700"/></svg>');
+            z-index: 9999;
+            display: none;
+            animation: cityJoy 2s ease forwards;
+        }
+
+        @keyframes cityJoy {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Image placeholder style */
+        .photo-placeholder {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C41E3A;
+            font-size: 1rem;
+        }
+
+        /* Rose Photo Frame - Special romantic effect for her photos */
+        .rose-photo-frame {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rose-photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2) 0%, rgba(255, 105, 180, 0.15) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .rose-photo-frame::after {
+            content: '🌹';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2rem;
+            opacity: 0.3;
+            z-index: 2;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .rose-photo-frame img {
+            filter: saturate(1.2) contrast(1.05) brightness(1.05);
+            transition: all 0.5s ease;
+        }
+
+        .rose-photo-frame:hover img {
+            filter: saturate(1.3) contrast(1.1) brightness(1.1);
+            transform: scale(1.05);
+        }
+
+        /* Romantic glow effect */
+        .rose-glow {
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.3),
+                        0 0 80px rgba(255, 182, 193, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-[#FFF8F0]">
+
+    <!-- Custom Rose Bokeh Cursor (Desktop) -->
+    <div id="custom-cursor"></div>
+
+    <!-- Mobile Scroll Bokeh -->
+    <div id="scroll-bokeh">🌹</div>
+
+    <!-- Background Bokeh Layer -->
+    <div id="bg-bokeh-container"></div>
+
+    <!-- Heart Rain Container -->
+    <div id="heart-rain-container"></div>
+
+    <!-- Flower Particles Container -->
+    <div id="flower-container"></div>
+
+    <!-- Rose Petals Container -->
+    <div id="petals-container"></div>
+
+    <!-- Rejection Message (Hidden) -->
+    <div id="rejection-message">
+        <p id="rejection-text" class="text-2xl text-gray-700 mb-4"></p>
+        <button onclick="closeRejectionMessage()" class="bg-rose-500 text-white px-6 py-3 rounded-full">
+            Okay, let me think again 💕
+        </button>
+    </div>
+
+    <!-- City Celebration (Hidden) -->
+    <div id="city-celebration"></div>
+
+    <!-- Section 1: Hero Landing -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-100 via-red-50 to-pink-100 opacity-70"></div>
+        
+        <div class="relative z-10 text-center px-4">
+            <div class="fade-in">
+                <h1 class="font-script text-7xl md:text-9xl gradient-text mb-6">
+                    For You
+                </h1>
+                <p class="font-heading text-2xl md:text-3xl text-gray-700 mb-8">
+                    My Dearest Love
+                </p>
+                <div class="text-6xl mb-8 float">🌹</div>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-12 italic">
+                    "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+                </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Section 2: The Moment I Knew -->
+    <section id="beginning" class="relative py-20 px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%%22 y=%2250%%22 font-size=%2280%22 text-anchor=%22middle%22 fill=%22%23C41E3A%22>🌹</text></svg>'); background-size: 100px;"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="font-heading text-5xl md:text-6xl text-center text-rose-700 mb-16 fade-in">
+                The Moment I Knew
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="slide-left">
+                    <div class="rose-photo-frame rounded-3xl overflow-hidden shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                        <!-- Add her photo here -->
+                        <div class="photo-placeholder aspect-[3/4] w-full">
+                            <img src="/img1.png" alt="she">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-right">
+                    <div class="font-heading text-2xl text-rose-600 mb-4">When I First Saw You...</div>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        From the moment we started talking, something felt different. Your words, your thoughts, 
+                        the way you see the world - everything about you drew me in like gravity.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        Every conversation made me fall deeper. Every message made me smile wider. 
+                        And somewhere between our late-night talks and your beautiful laughter, 
+                        I realized - I don't want this to just be "talking." I want it to be real.
+                    </p>
+                    <div class="inline-block bg-rose-100 px-6 py-3 rounded-full">
+                        <p class="text-rose-700 font-semibold">❤️ You've captured my heart</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Why You're Special -->
+    <section id="moments" class="py-20 px-4 bg-gradient-to-b from-pink-50 to-rose-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-heading text-5xl md:text-6xl text-center text-rose-700 mb-6 fade-in">
+                Why You're So Special
+            </h2>
+            <p class="text-center text-gray-600 text-lg mb-16 fade-in">
+                Everything about you captivates my heart
+            </p>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- Single Beautiful Card with Photo -->
+                <div class="memory-card fade-in bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="rose-photo-frame photo-placeholder aspect-[4/3]">
+                        <img src="/img2.png" alt="she">
+                    </div>
+                    <div class="p-8 md:p-12">
+                        <h3 class="font-heading text-3xl md:text-4xl text-rose-700 mb-6 text-center">
+                            You're Everything
+                        </h3>
+                        <div class="space-y-4 text-lg text-gray-700 leading-relaxed">
+                            <p>
+                                <strong class="text-rose-600">Your Beauty:</strong> Not just the way you look, though you take my breath away. 
+                                It's the beauty of your soul, your kindness, your spirit that shines through everything you do.
+                            </p>
+                            <p>
+                                <strong class="text-rose-600">Your Heart:</strong> The way you care, the way you understand, the way you make everyone around you 
+                                feel special - your heart is pure gold.
+                            </p>
+                            <p>
+                                <strong class="text-rose-600">Your Smile:</strong> When you smile, the whole world lights up. It's the most beautiful thing 
+                                I've ever seen, and I want to be the reason behind that smile forever.
+                            </p>
+                            <p>
+                                <strong class="text-rose-600">Your Everything:</strong> The way you laugh, the way you think, the way you see the world - 
+                                every single part of you makes me fall deeper every day.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: How You Make Me Feel -->
+    <section id="little-things" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-heading text-5xl md:text-6xl text-center text-rose-700 mb-6 fade-in">
+                How You Make Me Feel
+            </h2>
+            <p class="text-center text-gray-600 text-lg mb-16 fade-in">
+                Every day, you make me feel things I never knew existed
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="slide-left bg-gradient-to-br from-pink-100 to-rose-100 p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="font-heading text-xl text-rose-700 mb-3">Alive</h3>
+                    <p class="text-gray-700">Every conversation with you makes me feel more alive. You bring color to my world.</p>
+                </div>
+
+                <div class="slide-right bg-gradient-to-br from-pink-100 to-rose-100 p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4">💫</div>
+                    <h3 class="font-heading text-xl text-rose-700 mb-3">Complete</h3>
+                    <p class="text-gray-700">Like I've found the missing piece I didn't know I was looking for.</p>
+                </div>
+
+                <div class="slide-left bg-gradient-to-br from-pink-100 to-rose-100 p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4">🌟</div>
+                    <h3 class="font-heading text-xl text-rose-700 mb-3">Inspired</h3>
+                    <p class="text-gray-700">You make me want to be better, to grow, to become the best version of myself.</p>
+                </div>
+
+                <div class="slide-right bg-gradient-to-br from-pink-100 to-rose-100 p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4">💝</div>
+                    <h3 class="font-heading text-xl text-rose-700 mb-3">Hopeful</h3>
+                    <p class="text-gray-700">For the first time, I see a future that's not just a dream - it's us, together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: This Rose Day -->
+    <section id="today" class="relative py-20 px-4 parallax" style="background: linear-gradient(135deg, #FFC0CB 0%, #FFB6C1 50%, #FF69B4 100%);">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="fade-in">
+                <div class="text-7xl mb-8 float">🌹</div>
+                <h2 class="font-script text-6xl md:text-8xl text-white mb-8">
+                    This Rose Day
+                </h2>
+                <p class="text-2xl md:text-3xl text-white font-light mb-8">
+                    Let's make it official
+                </p>
+                <p class="text-lg md:text-xl text-white max-w-2xl mx-auto leading-relaxed mb-12">
+                    We've been talking, getting to know each other, and with every conversation, 
+                    I'm more certain. I don't want to just keep talking. I don't want this to be 
+                    "almost" or "maybe." I want this to be real. I want you to be mine.
+                </p>
+                <p class="text-lg md:text-xl text-white max-w-2xl mx-auto leading-relaxed mb-8">
+                    On this Rose Day, I'm offering you not just roses, but my heart, my commitment, 
+                    and a promise to make every day as beautiful as today.
+                </p>
+                <div class="text-white text-xl italic">
+                    "Let's stop talking and start being. Together."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Our Future Together Section -->
+    <section id="future" class="py-20 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-pink-100 to-rose-100 opacity-50"></div>
+        
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="font-heading text-5xl md:text-6xl text-center text-rose-700 mb-6 fade-in">
+                Our Future Together
+            </h2>
+            <p class="text-center text-gray-600 text-lg mb-16 fade-in italic">
+                Everything I want to build with you
+            </p>
+            
+            <div class="space-y-8">
+                <!-- Promise 1 -->
+                <div class="slide-left bg-white p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">💕</div>
+                        <div>
+                            <h3 class="font-heading text-2xl text-rose-700 mb-3">Every Morning</h3>
+                            <p class="text-gray-700 text-lg">
+                                I want to wake up knowing you're mine. To start each day with good morning messages 
+                                that are real, that mean something, because we're not just talking - we're together.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promise 2 -->
+                <div class="slide-right bg-white p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">🌟</div>
+                        <div>
+                            <h3 class="font-heading text-2xl text-rose-700 mb-3">Adventures</h3>
+                            <p class="text-gray-700 text-lg">
+                                To explore the world together, to create memories we'll look back on and smile. 
+                                Every place, every moment, every photo - together, officially, as mine and yours.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promise 3 -->
+                <div class="slide-left bg-white p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">🏠</div>
+                        <div>
+                            <h3 class="font-heading text-2xl text-rose-700 mb-3">A Home</h3>
+                            <p class="text-gray-700 text-lg">
+                                Not just a place, but a feeling. Where your laughter fills the rooms, where we build 
+                                our dreams, where every day feels like coming home to my favorite person.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promise 4 -->
+                <div class="slide-right bg-white p-8 rounded-3xl shadow-xl">
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">💍</div>
+                        <div>
+                            <h3 class="font-heading text-2xl text-rose-700 mb-3">Forever</h3>
+                            <p class="text-gray-700 text-lg">
+                                This is just the beginning. From being mine to being my always. 
+                                I see a future where every Rose Day, every Valentine's, every ordinary day 
+                                is ours to celebrate together.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16 fade-in">
+                <div class="bg-gradient-to-r from-rose-100 to-pink-100 p-10 rounded-3xl shadow-2xl inline-block">
+                    <p class="font-script text-4xl text-rose-600 mb-4">But first...</p>
+                    <p class="text-2xl text-gray-700">You have to say yes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: The Proposal -->
+    <section id="proposal" class="min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-rose-100 via-pink-100 to-red-100"></div>
+        
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <div id="rose-animation" class="mb-12">
+                <div class="text-9xl bloom inline-block">🌹</div>
+            </div>
+            
+            <h2 class="font-script text-6xl md:text-8xl gradient-text mb-8 fade-in">
+                Be Mine?
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-gray-700 mb-8 fade-in max-w-2xl mx-auto leading-relaxed">
+                I don't want to keep wondering "what if." I don't want to just keep talking. 
+                I want to know that you're mine and I'm yours.
+            </p>
+            
+            <p class="text-lg md:text-xl text-gray-600 mb-12 fade-in max-w-2xl mx-auto">
+                On this Rose Day, I'm asking you to take this chance with me. 
+                To go from "talking" to "together." To make this official.
+            </p>
+            
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl mb-12 inline-block">
+                <p class="font-heading text-3xl text-rose-700 mb-4">
+                    Will You Be My Girlfriend?
+                </p>
+                <p class="text-gray-600 text-lg italic">
+                    And make this the most beautiful Rose Day ever? 🌹
+                </p>
+            </div>
+            
+            <div id="proposal-buttons" class="flex flex-col sm:flex-row gap-6 justify-center items-center fade-in relative">
+                <button id="yes-btn" onclick="acceptProposal()" class="btn-primary text-white px-12 py-5 rounded-full text-2xl font-semibold shadow-xl transform transition-all duration-300">
+                    Yes! 💕
+                </button>
+                <button id="no-btn" onmouseover="moveNoButton()" onclick="handleNoClick()" class="btn-no text-white px-12 py-5 rounded-full text-2xl font-semibold shadow-xl transform transition-all duration-200">
+                    No 💔
+                </button>
+            </div>
+            
+            <p class="text-gray-500 text-sm mt-8 italic opacity-0" id="hint-text">
+                (Psst... there's really only one answer 😊)
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 7: Response (Hidden Initially) -->
+    <section id="response" class="hidden min-h-screen flex items-center justify-center px-4 py-20 relative overflow-hidden">
+        <!-- AI Generated Celebration Image Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="rose-photo-frame w-full h-full">
+                <div class="photo-placeholder w-full h-full">
+                    <img src="/img3.png" alt="">
+                    <p class="text-sm mt-4">Your AI image of city celebration/happy moment</p>
+                </div>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-br from-pink-200/80 via-rose-200/80 to-red-200/80"></div>
+        </div>
+        
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <div class="text-9xl mb-8 heartbeat">❤️</div>
+            
+            <h2 class="font-script text-6xl md:text-8xl gradient-text mb-8 drop-shadow-lg">
+                She Said Yes!
+            </h2>
+            
+            <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-2xl mb-8">
+                <p class="text-2xl md:text-3xl text-gray-700 mb-6 font-heading">
+                    You've Made Me The Happiest Person Alive!
+                </p>
+                
+                <p class="text-xl text-gray-600 mb-6 leading-relaxed">
+                    We're officially together! No more "talking stage" - you're my girlfriend, 
+                    and I'm your boyfriend. This is the beginning of our real story together.
+                </p>
+                
+                <div class="border-t-2 border-rose-300 my-6"></div>
+                
+                <p class="font-script text-5xl text-rose-600 mb-4">You & Me</p>
+                <p class="text-gray-700 text-2xl mb-2">Official Since Rose Day 2026 🌹</p>
+                <p class="text-gray-600 text-lg mt-4 italic">
+                    From this day forward, every day is our day
+                </p>
+            </div>
+            
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-xl space-y-3 mb-8">
+                <p class="text-gray-700 text-xl">
+                    ✨ Now I get to call you mine
+                </p>
+                <p class="text-gray-700 text-xl">
+                    💕 Now our conversations mean even more
+                </p>
+                <p class="text-gray-700 text-xl">
+                    🌟 Now we're building something real together
+                </p>
+            </div>
+            
+            <div class="mt-12">
+                <p class="text-white drop-shadow-lg text-3xl font-script">
+                    "The whole city is celebrating with us... 💕"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
